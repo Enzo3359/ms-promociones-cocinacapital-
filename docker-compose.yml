@@ -1,0 +1,15 @@
+services:
+  db-promociones:
+    image: postgres:16
+    container_name: ms-promociones-db
+    environment:
+      POSTGRES_DB: promociones_db
+      POSTGRES_USER: promociones_user
+      POSTGRES_PASSWORD: promociones_pass
+    ports:
+      - "5434:5432"
+    volumes:
+      - data-promociones:/var/lib/postgresql/data
+
+volumes:
+  data-promociones:
