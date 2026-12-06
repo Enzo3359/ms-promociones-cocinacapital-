@@ -56,8 +56,8 @@ class PromocionServiceTest {
 
         PromocionDto dto = promocionService.crear(requestValido());
 
-        assertThat(dto.comercio()).isEqualTo("Sushi Kaizen");
-        assertThat(dto.activa()).isTrue();
+        assertThat(dto.getComercio()).isEqualTo("Sushi Kaizen");
+        assertThat(dto.isActiva()).isTrue();
         verify(promocionRepository).save(any(Promocion.class));
     }
 
@@ -93,8 +93,8 @@ class PromocionServiceTest {
 
         PromocionDto dto = promocionService.actualizar(1L, requestValido());
 
-        assertThat(dto.comercio()).isEqualTo("Sushi Kaizen");
-        assertThat(dto.porcentajeDescuento()).isEqualTo(new BigDecimal("20"));
+        assertThat(dto.getComercio()).isEqualTo("Sushi Kaizen");
+        assertThat(dto.getPorcentajeDescuento()).isEqualTo(new BigDecimal("20"));
     }
 
     @Test
@@ -131,6 +131,6 @@ class PromocionServiceTest {
         List<PromocionDto> resultado = promocionService.listarActivas();
 
         assertThat(resultado).hasSize(1);
-        assertThat(resultado.get(0).comercio()).isEqualTo("Viejo");
+        assertThat(resultado.get(0).getComercio()).isEqualTo("Viejo");
     }
 }

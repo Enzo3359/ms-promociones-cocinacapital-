@@ -8,12 +8,17 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalTime;
 
 @Entity
 @Table(name = "promocion")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Promocion {
 
     @Id
@@ -50,9 +55,6 @@ public class Promocion {
 
     @Column(nullable = false)
     private boolean activa = true;
-
-    protected Promocion() {
-    }
 
     public Promocion(
             String comercio,
@@ -101,49 +103,5 @@ public class Promocion {
 
     public void desactivar() {
         this.activa = false;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getComercio() {
-        return comercio;
-    }
-
-    public String getDireccion() {
-        return direccion;
-    }
-
-    public Double getLatitud() {
-        return latitud;
-    }
-
-    public Double getLongitud() {
-        return longitud;
-    }
-
-    public BigDecimal getConsumoPromedioPorPersona() {
-        return consumoPromedioPorPersona;
-    }
-
-    public DiaSemana getDiaSemana() {
-        return diaSemana;
-    }
-
-    public LocalTime getHoraInicio() {
-        return horaInicio;
-    }
-
-    public LocalTime getHoraFin() {
-        return horaFin;
-    }
-
-    public BigDecimal getPorcentajeDescuento() {
-        return porcentajeDescuento;
-    }
-
-    public boolean isActiva() {
-        return activa;
     }
 }

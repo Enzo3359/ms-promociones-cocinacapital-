@@ -4,6 +4,7 @@ import com.cocinacapital.ms_promociones.dto.PromocionDto;
 import com.cocinacapital.ms_promociones.dto.PromocionRequest;
 import com.cocinacapital.ms_promociones.service.PromocionService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -19,13 +20,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/promociones")
+@RequiredArgsConstructor
 public class PromocionController {
 
     private final PromocionService promocionService;
-
-    public PromocionController(PromocionService promocionService) {
-        this.promocionService = promocionService;
-    }
 
     @GetMapping
     public ResponseEntity<List<PromocionDto>> listar() {

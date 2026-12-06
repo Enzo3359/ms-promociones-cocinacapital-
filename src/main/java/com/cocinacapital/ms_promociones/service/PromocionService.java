@@ -6,18 +6,16 @@ import com.cocinacapital.ms_promociones.exception.PromocionNoEncontradaException
 import com.cocinacapital.ms_promociones.exception.VentanaHorariaInvalidaException;
 import com.cocinacapital.ms_promociones.model.Promocion;
 import com.cocinacapital.ms_promociones.repository.PromocionRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class PromocionService {
 
     private final PromocionRepository promocionRepository;
-
-    public PromocionService(PromocionRepository promocionRepository) {
-        this.promocionRepository = promocionRepository;
-    }
 
     public List<PromocionDto> listarActivas() {
         return promocionRepository.findByActivaTrue().stream()
@@ -32,15 +30,15 @@ public class PromocionService {
     public PromocionDto crear(PromocionRequest request) {
         validarVentanaHoraria(request);
         Promocion promocion = new Promocion(
-                request.comercio(),
-                request.direccion(),
-                request.latitud(),
-                request.longitud(),
-                request.consumoPromedioPorPersona(),
-                request.diaSemana(),
-                request.horaInicio(),
-                request.horaFin(),
-                request.porcentajeDescuento()
+                request.getComercio(),
+                request.getDireccion(),
+                request.getLatitud(),
+                request.getLongitud(),
+                request.getConsumoPromedioPorPersona(),
+                request.getDiaSemana(),
+                request.getHoraInicio(),
+                request.getHoraFin(),
+                request.getPorcentajeDescuento()
         );
         return construirDto(promocionRepository.save(promocion));
     }
@@ -49,15 +47,15 @@ public class PromocionService {
         validarVentanaHoraria(request);
         Promocion promocion = buscarOLanzar(id);
         promocion.actualizar(
-                request.comercio(),
-                request.direccion(),
-                request.latitud(),
-                request.longitud(),
-                request.consumoPromedioPorPersona(),
-                request.diaSemana(),
-                request.horaInicio(),
-                request.horaFin(),
-                request.porcentajeDescuento()
+                request.getComercio(),
+                request.getDireccion(),
+                request.getLatitud(),
+                request.getLongitud(),
+                request.getConsumoPromedioPorPersona(),
+                request.getDiaSemana(),
+                request.getHoraInicio(),
+                request.getHoraFin(),
+                request.getPorcentajeDescuento()
         );
         return construirDto(promocionRepository.save(promocion));
     }
@@ -74,7 +72,7 @@ public class PromocionService {
     }
 
     private void validarVentanaHoraria(PromocionRequest request) {
-        if (!request.horaFin().isAfter(request.horaInicio())) {
+        if (!request.getHoraFin().isAfter(request.getHoraInicio())) {
             throw new VentanaHorariaInvalidaException();
         }
     }

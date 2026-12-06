@@ -27,7 +27,7 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(400);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().errores()).containsEntry("porcentajeDescuento", "Debe estar entre 0 y 100");
+        assertThat(respuesta.getBody().getErrores()).containsEntry("porcentajeDescuento", "Debe estar entre 0 y 100");
     }
 
     @Test
@@ -37,7 +37,7 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(400);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().mensaje()).isEqualTo("La hora de fin debe ser posterior a la hora de inicio");
+        assertThat(respuesta.getBody().getMensaje()).isEqualTo("La hora de fin debe ser posterior a la hora de inicio");
     }
 
     @Test
@@ -47,6 +47,6 @@ class GlobalExceptionHandlerTest {
 
         assertThat(respuesta.getStatusCode().value()).isEqualTo(404);
         assertThat(respuesta.getBody()).isNotNull();
-        assertThat(respuesta.getBody().mensaje()).contains("99");
+        assertThat(respuesta.getBody().getMensaje()).contains("99");
     }
 }
