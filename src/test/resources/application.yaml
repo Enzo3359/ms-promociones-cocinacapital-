@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ms-promociones
+  datasource:
+    url: jdbc:postgresql://localhost:5434/promociones_db
+    username: promociones_user
+    password: promociones_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8082
+
+app:
+  jwt:
+    secret: test-secret-solo-para-pruebas-automaticas-nunca-usar-en-produccion-32bytes
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
